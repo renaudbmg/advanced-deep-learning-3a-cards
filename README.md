@@ -24,10 +24,11 @@ pip install -r requirements.txt
   - [cards/deck.py](cards/deck.py) : les 52 cartes et leurs attributs, partagés par toutes les étapes.
   - [cards/dataset/](cards/dataset/) : génération du dataset synthétique de cartes à jouer ([README](cards/dataset/README.md)).
   - [cards/detection/](cards/detection/) : fine-tuning de YOLO et passage des coins détectés aux cartes ([README](cards/detection/README.md)).
+- [models/](models/) : le modèle final, `cards_yolov8s.pt` (22 Mo), versionné pour qu'on puisse l'utiliser sans réentraîner.
 - `notebooks/` : notebooks d'exploration communs.
 - `docs/` : rapport, supports de soutenance, liens utiles.
 
-Les dossiers `data/` (cartes téléchargées, dataset généré) et `runs/` (entraînements YOLO) ne sont pas versionnés.
+Les dossiers `data/` (cartes téléchargées, dataset généré), `runs/` (entraînements YOLO) et `checkpoints/` (sauvegardes d'entraînement complètes) ne sont pas versionnés.
 
 ## Démarrage rapide
 

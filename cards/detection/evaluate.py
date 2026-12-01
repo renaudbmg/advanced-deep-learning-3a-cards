@@ -1,7 +1,7 @@
 """Évalue la détection par carte, après regroupement des coins, sur un split du dataset.
 
 Usage :
-    python -m cards.detection.evaluate --weights runs/detect/yolov8s/weights/best.pt
+    python -m cards.detection.evaluate --weights models/cards_yolov8s.pt
     python -m cards.detection.evaluate --weights ... --map   # ajoute la mAP par coin d'Ultralytics
 
 Une carte prédite est correcte si la vérité terrain contient une carte de même class_id et

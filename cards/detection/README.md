@@ -8,8 +8,8 @@ Depuis la racine du repo, après `python -m cards.dataset.generate_dataset` :
 
 ```bash
 python -m cards.detection.train                                   # fine-tuning de yolov8s, 50 epochs
-python -m cards.detection.predict image.jpg --weights runs/detect/yolov8s/weights/best.pt
-python -m cards.detection.evaluate --weights runs/detect/yolov8s/weights/best.pt --map # map = mean avergage precision
+python -m cards.detection.predict image.jpg --weights models/cards_yolov8s.pt --conf 0.8
+python -m cards.detection.evaluate --weights models/cards_yolov8s.pt --conf 0.8 --map # map = mean avergage precision
 ```
 
 | Commande | Options principales |
@@ -97,8 +97,8 @@ Le split test synthétique vient du même générateur que l'entraînement : mê
 ```bash
 python -m cards.detection.real_dataset --split test          # 193 photos, pour le chiffre final
 python -m cards.detection.real_dataset --split validation    # 128 photos, pour régler --conf et --imgsz
-python -m cards.detection.evaluate_real --weights checkpoints/cards_yolov8s.pt --data-dir data/real/poker-cards/validation
-python -m cards.detection.evaluate_real --weights checkpoints/cards_yolov8s.pt
+python -m cards.detection.evaluate_real --weights models/cards_yolov8s.pt --data-dir data/real/poker-cards/validation
+python -m cards.detection.evaluate_real --weights models/cards_yolov8s.pt
 ```
 
 Les images des photos avec une erreur (prédictions en vert et jaune, vraies boîtes en bleu, cartes manquées et fantômes écrites en rouge) et le détail par photo (`results.json`) sont écrits dans `runs/real_eval/<poids>/<split>_<imgsz>/`.
@@ -142,7 +142,7 @@ Contrôle effectué : avec la vérité en entrée, toutes les métriques valent 
 
 ## Résultats
 
-Modèle `yolov8s` fine-tuné avec le [notebook Colab](colab_training.ipynb). L'entraînement a été coupé par la limite de GPU de Colab après **29 epochs sur 50** : on garde les poids de l'epoch 29 (la meilleure du CSV, `mAP50-95` de validation synthétique de 0,8685, qui montait encore de 0,001 par epoch). Les poids sont sur Google Drive (`adl3a_runs/yolov8s_checkpoints/best.pt`) et en local dans `checkpoints/cards_yolov8s.pt`, hors git.
+Modèle `yolov8s` fine-tuné avec le [notebook Colab](colab_training.ipynb). L'entraînement a été coupé par la limite de GPU de Colab après **29 epochs sur 50** : on garde les poids de l'epoch 29 (la meilleure du CSV, `mAP50-95` de validation synthétique de 0,8685, qui montait encore de 0,001 par epoch). Les poids sont sur Google Drive (`adl3a_runs/yolov8s_checkpoints/best.pt`) et le modèle final est versionné dans le repo : [`models/cards_yolov8s.pt`](../../models/cards_yolov8s.pt) (22 Mo, sans l'état de l'optimiseur : il sert à prédire et à évaluer, pas à reprendre l'entraînement).
 
 `--conf 0,8` et `--imgsz 384`. Le test réel n'a été lancé qu'une fois, après les réglages ci-dessus.
 

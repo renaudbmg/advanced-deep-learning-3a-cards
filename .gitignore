@@ -7,6 +7,7 @@ __pycache__/
 data/
 checkpoints/
 *.pt
+!models/cards_yolov8s.pt
 *.pth
 *.ckpt
 *.safetensors

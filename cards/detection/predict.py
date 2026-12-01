@@ -1,7 +1,7 @@
 """Image -> scène : YOLO détecte les coins, group_corners() les regroupe en cartes.
 
 Usage :
-    python -m cards.detection.predict image.jpg --weights runs/detect/yolov8s/weights/best.pt
+    python -m cards.detection.predict image.jpg --weights models/cards_yolov8s.pt
 
 Affiche la scène en JSON et écrit une image annotée pour vérifier à l'œil.
 

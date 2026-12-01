@@ -3,3 +3,4 @@ pillow
 matplotlib
 jupyter
 ultralytics
+pydantic
